@@ -666,8 +666,17 @@ function App() {
           <tbody>
             {items.map((row, index) => {
               const missing = isEmpty(row.value)
+              const redWhenMissing = [
+                'Setor atendido',
+                'ID do produto regional',
+                'Categoria',
+                'CEP',
+                'Nome do contato',
+                'Telefone do contato',
+                'E-mail do contato',
+              ].includes(row.label)
               const rowClass =
-                row.requirement === true && missing
+                row.requirement === true && missing && redWhenMissing
                   ? 'missing-row'
                   : !missing
                     ? 'present-row'
@@ -693,7 +702,9 @@ function App() {
                       className={`badge ${
                         row.requirement === true
                           ? missing
-                            ? 'badge-missing'
+                            ? redWhenMissing
+                              ? 'badge-missing'
+                              : 'badge-required-neutral'
                             : 'badge-present'
                           : 'badge-optional'
                       }`}

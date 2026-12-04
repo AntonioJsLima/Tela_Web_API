@@ -209,6 +209,11 @@ th {
   color: #a71f1f;
 }
 
+.badge-required-neutral {
+  background: #edf0f4;
+  color: #526174;
+}
+
 .badge-present {
   background: #e3efff;
   color: #075bc2;
