@@ -87,12 +87,16 @@ const specs: Spec[] = [
   { section: 'Atendimento', label: 'ID', path: 'id', always: true },
   {
     section: 'Atendimento',
-    label: 'ID do produto regional',
-    path: 'produtoRegional.id',
+    label: 'ID do produto nacional',
+    path: 'produtoRegional.idProdutoNacional',
     always: true,
-    note: 'O ID de produto nacional não é o mesmo campo.',
   },
   {
+    section: 'Atendimento',
+    label: 'Código da unidade',
+    path: 'idUnidade',
+    when: optional,
+  },  {
     section: 'Atendimento',
     label: 'Nome da unidade',
     path: 'nomeUnidade',
@@ -281,13 +285,8 @@ const specs: Spec[] = [
     always: true,
     note: 'A API fornece um código.',
   },
-  {
-    section: 'Produto regional',
-    label: 'Produto nacional',
-    path: 'produtoRegional.nomeProdutoNacional',
-    always: true,
-    note: 'A API fornece idProdutoNacional, mas não o nome do produto nacional.',
-  },
+
+
 
   // 3ª aba — Pessoa atendida
   {
@@ -664,7 +663,7 @@ function App() {
               const missing = isEmpty(row.value)
               const redWhenMissing = [
                 'Setor atendido',
-                'ID do produto regional',
+                'ID do produto nacional',
                 'Categoria',
                 'CEP',
                 'Nome do contato',
