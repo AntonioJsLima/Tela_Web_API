@@ -239,12 +239,8 @@ const specs: Spec[] = [
   },
 
   // 2ª aba — Produto regional
-  {
-    section: 'Produto regional',
-    label: 'ID do produto regional',
-    path: 'produtoRegional.id',
-    always: true,
-  },
+
+
   {
     section: 'Produto regional',
     label: 'Nome',
