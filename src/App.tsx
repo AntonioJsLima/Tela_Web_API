@@ -93,16 +93,11 @@ const specs: Spec[] = [
   },
   {
     section: 'Atendimento',
-    label: 'Código da unidade',
+    label: 'idUnidade',
     path: 'idUnidade',
     when: optional,
-  },  {
-    section: 'Atendimento',
-    label: 'Nome da unidade',
-    path: 'nomeUnidade',
-    always: true,
-    note: 'A API fornece idUnidade, que é um código, não o nome.',
   },
+
   {
     section: 'Atendimento',
     label: 'Linha de atendimento',
@@ -257,13 +252,8 @@ const specs: Spec[] = [
     path: 'produtoRegional.cr',
     always: true,
   },
-  {
-    section: 'Produto regional',
-    label: 'Regional / nome da unidade',
-    path: 'produtoRegional.regional',
-    always: true,
-    note: 'A API fornece idUnidade, não o nome da unidade.',
-  },
+
+
   {
     section: 'Produto regional',
     label: 'Status do produto',
@@ -502,13 +492,8 @@ const specs: Spec[] = [
     path: 'id',
     always: true,
   },
-  {
-    section: 'Produção prevista',
-    label: 'Nome da unidade',
-    path: 'dadosProducaoPrevisto[].nomeUnidade',
-    always: true,
-    note: 'A API fornece idUnidade, que é um código, não o nome.',
-  },
+
+
   {
     section: 'Produção prevista',
     label: 'Produção prevista',
