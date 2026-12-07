@@ -11,7 +11,6 @@ type Spec = {
   path: string
   always?: boolean
   when?: (a: Atendimento, item?: Obj) => Requirement
-  note?: string
   format?: (value: unknown) => string
 }
 
@@ -20,7 +19,6 @@ type DisplayRow = {
   label: string
   value: unknown
   requirement: Requirement
-  note?: string
 }
 
 const LINE_NAME_BY_CODE: Record<string, string> = {
@@ -100,10 +98,9 @@ const specs: Spec[] = [
 
   {
     section: 'Atendimento',
-    label: 'Linha de atendimento',
+    label: 'produtoLinha',
     path: 'produtoLinha',
     always: true,
-    note: 'A API fornece um código; é necessário confirmar a descrição correspondente.',
   },
   {
     section: 'Atendimento',
@@ -153,7 +150,6 @@ const specs: Spec[] = [
     label: 'Setor atendido',
     path: 'setor',
     always: true,
-    note: 'A API fornece um código numérico; confirmar a descrição correspondente.',
   },
   {
     section: 'Atendimento',
@@ -172,21 +168,18 @@ const specs: Spec[] = [
     label: 'Número da proposta',
     path: 'numeroProposta',
     always: true,
-    note: 'Na API, este identificador vem como texto.',
   },
   {
     section: 'Atendimento',
     label: 'Status',
     path: 'idAtendimentoStatus',
     always: true,
-    note: 'A API fornece o código do status.',
   },
   {
     section: 'Atendimento',
     label: 'Data de emissão',
     path: 'dataEmissao',
     when: whenStatus(2, 3, 4, 5, 6, 7, 8, 9),
-    note: 'A planilha informa que, neste projeto, deve ser igual à data de negociação.',
   },
   {
     section: 'Atendimento',
@@ -266,14 +259,12 @@ const specs: Spec[] = [
     label: 'Linha do produto',
     path: 'produtoRegional.linhaNegocio',
     always: true,
-    note: 'A API fornece um código; confirmar a descrição correspondente.',
   },
   {
     section: 'Produto regional',
     label: 'Categoria',
     path: 'produtoRegional.categoria',
     always: true,
-    note: 'A API fornece um código.',
   },
 
 
@@ -626,7 +617,6 @@ function App() {
           label: entry.label,
           value: entry.value,
           requirement: req,
-          note: spec.note,
         }
       }),
     )
@@ -674,7 +664,6 @@ function App() {
                 <tr className={rowClass} key={`${row.section}-${row.label}-${index}`}>
                   <td>
                     {row.label}
-                    {row.note && <small className="note">{row.note}</small>}
                   </td>
                   <td>{displayValue(row.value, spec ?? { section: '', label: '', path: '' })}</td>
                   <td>
