@@ -523,6 +523,11 @@ function isEmpty(value: unknown): boolean {
   )
 }
 
+function isIntegerOnly(value: unknown): boolean {
+  if (typeof value === 'number') return Number.isInteger(value)
+  return typeof value === 'string' && /^\d+$/.test(value)
+}
+
 function expand(spec: Spec, a: Atendimento) {
   const match = spec.path.match(/^(.+)\[\]\.(.+)$/)
 
@@ -636,6 +641,12 @@ function App() {
           <tbody>
             {items.map((row, index) => {
               const missing = isEmpty(row.value)
+              const classificationInvalid =
+                row.label === 'Classificação' &&
+                !missing &&
+                !isIntegerOnly(row.value)
+              const invalidRequiredValue =
+                (row.requirement === true && missing) || classificationInvalid
               const redWhenMissing = [
                 'Setor atendido',
                 'ID do produto nacional',
@@ -644,11 +655,12 @@ function App() {
                 'Nome do contato',
                 'Telefone do contato',
                 'E-mail do contato',
+                'Classificação',
               ].includes(row.label)
               const rowClass =
-                row.requirement === true && missing && redWhenMissing
+                invalidRequiredValue && redWhenMissing
                   ? 'missing-row'
-                  : !missing
+                  : !missing && !classificationInvalid
                     ? 'present-row'
                     : ''
 
@@ -669,20 +681,24 @@ function App() {
                   <td>
                     <span
                       className={`badge ${
-                        row.requirement === true
-                          ? missing
-                            ? redWhenMissing
-                              ? 'badge-missing'
-                              : 'badge-required-neutral'
-                            : 'badge-present'
-                          : 'badge-optional'
+                        classificationInvalid
+                          ? 'badge-missing'
+                          : row.requirement === true
+                            ? invalidRequiredValue
+                              ? redWhenMissing
+                                ? 'badge-missing'
+                                : 'badge-required-neutral'
+                              : 'badge-present'
+                            : 'badge-optional'
                       }`}
                     >
-                      {row.requirement === true
-                        ? missing
-                          ? 'Obrigatório: vazio'
-                          : 'Obrigatório: informado'
-                        : 'Opcional'}
+                      {classificationInvalid
+                        ? 'Formato inválido: use inteiro'
+                        : row.requirement === true
+                          ? missing
+                            ? 'Obrigatório: vazio'
+                            : 'Obrigatório: informado'
+                          : 'Opcional'}
                     </span>
                   </td>
                 </tr>
